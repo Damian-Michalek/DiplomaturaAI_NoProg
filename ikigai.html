@@ -1,0 +1,224 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Encontrá tu Ikigai</title>
+<style>
+:root{--ink:#17263a;--muted:#65748a;--paper:#f5f7fb;--white:#fff;--line:#dce3ed;--teal:#21a99b;--coral:#ef846f;--blue:#668fe3;--gold:#e7b94f;--shadow:0 12px 34px rgba(28,48,76,.09)}
+*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif}
+button,input,textarea{font:inherit}button{cursor:pointer}
+header{background:linear-gradient(115deg,#172b46,#244b65);color:white;padding:30px 20px}
+.head{max-width:1100px;margin:auto}.eyebrow{text-transform:uppercase;letter-spacing:.14em;font-size:.75rem;font-weight:800;color:#8ce0d6}
+h1{font-size:clamp(2rem,5vw,3.1rem);line-height:1.05;margin:8px 0}.subtitle{color:#d7e4ee;max-width:740px;margin:10px 0 0}
+main{max-width:1100px;margin:28px auto;padding:0 18px 60px}
+.intro,.panel,.result-card{background:var(--white);border:1px solid var(--line);border-radius:18px;box-shadow:var(--shadow);padding:24px;margin-bottom:20px}
+.intro h2,.panel h2{margin:0 0 8px;font-size:1.35rem}.intro p{margin:6px 0;color:var(--muted)}
+.toolbar,.actions{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+button,.button{border:0;border-radius:11px;padding:11px 16px;font-weight:750;background:#e9eef5;color:#23364d}
+button.primary{background:#176f70;color:white}button.dark{background:#1e3652;color:white}button.outline{background:white;border:1px solid var(--line)}
+button:disabled{opacity:.45;cursor:not-allowed}
+.progress{height:8px;background:#e9eef4;border-radius:99px;overflow:hidden;margin:18px 0 8px}.progress>span{display:block;height:100%;background:var(--teal);width:25%;transition:width .2s}
+.steps{display:flex;gap:7px;flex-wrap:wrap;margin:16px 0}.step{font-size:.83rem;border-radius:99px;padding:6px 10px;background:#eef2f7;color:#607087}.step.active{background:#dff5f1;color:#116c64;font-weight:800}
+.prompt-list{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:18px 0}
+.prompt{padding:13px;background:#f5f8fb;border:1px solid #e6ecf3;border-radius:12px;color:#4f6076;font-size:.93rem}
+label{font-weight:750;display:block;margin-bottom:7px}.fieldrow{display:flex;gap:10px}.fieldrow input{flex:1;min-width:0}
+input[type=text],textarea{width:100%;border:1px solid #cfd9e5;border-radius:10px;padding:12px;color:var(--ink);background:#fff}
+input:focus,textarea:focus{outline:3px solid rgba(33,169,155,.15);border-color:var(--teal)}
+.help{font-size:.87rem;color:var(--muted);margin:7px 0}.error{color:#b42318;font-size:.88rem;min-height:1.3em;margin-top:5px}
+.tags{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}.tag{display:inline-flex;align-items:center;gap:8px;padding:7px 10px;border-radius:999px;background:#eaf2f6;color:#27445a;font-size:.88rem}.tag button{padding:0;background:none;color:#52677d;font-size:1.1rem}
+.hidden{display:none!important}.muted{color:var(--muted)}.between{display:flex;justify-content:space-between;gap:12px;align-items:center;flex-wrap:wrap}
+.cross-list{display:grid;gap:13px}.cross-item{border:1px solid var(--line);border-radius:13px;padding:14px}.cross-title{font-weight:800;margin-bottom:9px}.checks{display:flex;gap:10px;flex-wrap:wrap}.checks label{font-size:.88rem;font-weight:550;display:flex;align-items:center;gap:5px;margin:0}.checks input{accent-color:var(--teal)}
+.diagram-wrap{background:#fbfcfe;border:1px solid var(--line);border-radius:16px;padding:10px;overflow:hidden}
+svg{display:block;width:100%;height:auto;max-height:800px}.circle{stroke-width:2.5;fill-opacity:.28}.circle-label{font-size:14px;font-weight:800;fill:#1b3045;text-anchor:middle}.zone-label{font-size:10px;font-weight:800;fill:#263a50;text-anchor:middle}.svg-tag{font-size:9px;fill:#132b3e;text-anchor:middle}
+.legend{display:flex;gap:12px;flex-wrap:wrap;margin:12px 0;color:var(--muted);font-size:.84rem}.dot{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:5px}
+.summary-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}.zone{border:1px solid var(--line);border-radius:13px;padding:15px}.zone h3{font-size:1rem;margin:0 0 7px}.zone p{margin:5px 0;color:#506176;font-size:.93rem}.zone .reflection{color:#8a5a16;background:#fff7e5;border-radius:9px;padding:9px;margin-top:9px}
+textarea{min-height:86px;resize:vertical}.next-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.result-actions{display:flex;gap:10px;flex-wrap:wrap;margin:18px 0}
+footer{text-align:center;color:#8491a3;font-size:.82rem;padding:15px}
+@media(max-width:720px){main{padding:0 12px 40px}.intro,.panel,.result-card{padding:18px}.prompt-list,.summary-grid,.next-grid{grid-template-columns:1fr}.fieldrow{flex-direction:column}.diagram-wrap{padding:2px}.cross-item{padding:12px}}
+@media print{
+ body{background:#fff;color:#111;font-size:11pt}header{background:#fff;color:#111;padding:0 0 12px;border-bottom:2px solid #222}.eyebrow{color:#333}.subtitle{color:#444}
+ main{max-width:none;margin:10px 0;padding:0}.no-print,#wizard,#crossPanel{display:none!important}
+ #result{display:block!important}.intro,.panel,.result-card{box-shadow:none;border:1px solid #bbb;break-inside:avoid;padding:12px;margin:0 0 12px}
+ .diagram-wrap{border:0;padding:0}.diagram-wrap svg{max-height:610px}.summary-grid{grid-template-columns:repeat(2,1fr)}.zone{break-inside:avoid}
+ textarea{border:0;padding:0;min-height:35px}.next-grid{grid-template-columns:repeat(3,1fr)}
+}
+</style>
+</head>
+<body>
+<header><div class="head"><div class="eyebrow">Una herramienta para explorar tu propósito</div><h1>Encontrá tu Ikigai</h1><p class="subtitle">Conectá lo que amás, lo que sabés hacer, lo que el mundo necesita y aquello por lo que pueden pagarte.</p></div></header>
+<main>
+<section class="intro">
+<h2>¿Qué es el Ikigai?</h2>
+<p>Ikigai es un concepto japonés que suele traducirse como «razón de ser» o aquello que le da sentido a la vida. Esta herramienta propone explorar cuatro dimensiones —lo que amás, en lo que sos bueno/a, lo que el mundo necesita y por lo que te pueden pagar— y observar dónde se conectan. No busca darte una respuesta definitiva: es un mapa para reflexionar y elegir próximos pasos.</p>
+<div class="toolbar no-print"><button class="primary" id="loadExample">Probar con un ejemplo</button><button class="outline" id="blankBtn">Empezar en blanco</button></div>
+</section>
+
+<section class="panel no-print" id="wizard">
+<div class="between"><div><div class="eyebrow" id="stepEyebrow">Paso 1 de 4</div><h2 id="stepTitle">Lo que amás</h2></div><span class="muted" id="count">0/8 respuestas</span></div>
+<div class="progress"><span id="progressBar"></span></div>
+<div class="steps" id="stepPills"></div>
+<div class="prompt-list" id="prompts"></div>
+<label for="answerInput">Sumá una respuesta corta</label>
+<div class="fieldrow"><input id="answerInput" type="text" maxlength="40" placeholder="Ej.: enseñar y acompañar"><button class="primary" id="addBtn">Agregar</button></div>
+<div class="help">Hasta 8 respuestas por círculo. Máximo 40 caracteres por respuesta.</div><div class="error" id="inputError" aria-live="polite"></div>
+<div class="tags" id="answerTags"></div>
+<div class="error" id="stepError" aria-live="polite"></div>
+<div class="between" style="margin-top:22px"><button class="outline" id="prevBtn">← Anterior</button><button class="primary" id="nextBtn">Siguiente →</button></div>
+</section>
+
+<section class="panel no-print hidden" id="crossPanel">
+<div class="eyebrow">Paso final / Cruces</div><h2>¿En qué otras dimensiones también aplica?</h2>
+<p class="muted">Cada respuesta ya pertenece al círculo donde la escribiste. Marcá las otras dimensiones en las que también encaja. Podés marcar más de una.</p>
+<div class="cross-list" id="crossList"></div>
+<div class="error" id="crossError"></div>
+<div class="between" style="margin-top:20px"><button class="outline" id="backToWizard">← Volver a respuestas</button><button class="primary" id="makeResult">Ver mi diagrama →</button></div>
+</section>
+
+<section class="hidden" id="result">
+<div class="result-card"><div class="between"><div><div class="eyebrow">Tu mapa personal</div><h2 style="margin:4px 0">Así se conectan tus respuestas</h2><p class="muted" style="margin:0">Las ubicaciones muestran las dimensiones que marcaste para cada idea.</p></div><div class="toolbar no-print"><button class="outline" id="editBtn">Editar respuestas</button><button class="primary" id="pngBtn">Descargar PNG</button><button class="dark" id="pdfBtn">Descargar PDF</button><button class="outline" id="printBtn">Imprimir</button></div></div>
+<div class="legend"><span><i class="dot" style="background:#f5a18d"></i>Amás</span><span><i class="dot" style="background:#83b3f4"></i>Bueno/a</span><span><i class="dot" style="background:#83d2bd"></i>El mundo necesita</span><span><i class="dot" style="background:#f2d17b"></i>Te pueden pagar</span></div>
+<div class="diagram-wrap"><svg id="diagram" viewBox="0 0 760 650" role="img" aria-label="Diagrama Ikigai de cuatro círculos superpuestos"></svg></div></div>
+<div class="result-card"><h2>Resumen por zona</h2><div class="summary-grid" id="summaries"></div></div>
+<div class="result-card"><h2>Mis próximos pasos</h2><p class="muted">Convertí lo que descubriste en acciones pequeñas y concretas.</p>
+<div class="next-grid"><div><label for="next1">Paso 1</label><textarea id="next1" placeholder="¿Qué podés hacer esta semana?"></textarea></div><div><label for="next2">Paso 2</label><textarea id="next2" placeholder="¿Con quién podrías conversar?"></textarea></div><div><label for="next3">Paso 3</label><textarea id="next3" placeholder="¿Qué querés explorar o validar?"></textarea></div></div></div>
+</section>
+<footer>Tu información vive solamente en esta página mientras está abierta. Al cerrar la pestaña, se borra.</footer>
+</main>
+<script>
+const dims=[
+ {name:"Lo que amás",short:"Amás",color:"#f5a18d",prompts:["¿Qué actividades te hacen perder la noción del tiempo?","¿Qué temas te entusiasma aprender o compartir?","¿Qué harías aunque nadie te lo pidiera?"]},
+ {name:"En lo que sos bueno/a",short:"Sos bueno/a",color:"#83b3f4",prompts:["¿Qué cosas te suelen reconocer otras personas?","¿Qué habilidades desarrollaste con práctica o experiencia?","¿En qué situaciones sentís que aportás valor?"]},
+ {name:"Lo que el mundo necesita",short:"El mundo necesita",color:"#83d2bd",prompts:["¿Qué problemas de tu entorno te gustaría ayudar a resolver?","¿A qué personas o comunidades te gustaría aportar?","¿Qué cambio te gustaría ver en el mundo?"]},
+ {name:"Por lo que te pueden pagar",short:"Te pueden pagar",color:"#f2d17b",prompts:["¿Qué servicios o productos podrías ofrecer?","¿Qué necesidades del mercado podrías resolver?","¿Por qué conocimientos o resultados alguien pagaría?"]}
+];
+const example=[
+ ["Enseñar y acompañar","Explorar tecnología","Crear materiales didácticos"],
+ ["Explicar temas complejos","Organizar proyectos","Comunicar con claridad"],
+ ["Educación accesible","Alfabetización digital","Acompañamiento docente"],
+ ["Capacitar equipos","Diseñar cursos","Asesorar en herramientas digitales"]
+];
+let data=[[],[],[],[]],step=0,exampleMode=true;
+const $=id=>document.getElementById(id);
+function renderStep(){
+ $("stepEyebrow").textContent=`Paso ${step+1} de 4`;
+ $("stepTitle").textContent=dims[step].name;
+ $("count").textContent=`${data[step].length}/8 respuestas`;
+ $("progressBar").style.width=`${(step+1)*25}%`;
+ $("prompts").innerHTML=dims[step].prompts.map(x=>`<div class="prompt">${x}</div>`).join("");
+ $("stepPills").innerHTML=dims.map((d,i)=>`<span class="step ${i===step?"active":""}">${i+1}. ${d.short}</span>`).join("");
+ $("answerTags").innerHTML=data[step].map((t,i)=>`<span class="tag">${esc(t)} <button aria-label="Quitar ${esc(t)}" data-remove="${i}">×</button></span>`).join("");
+ $("answerTags").querySelectorAll("[data-remove]").forEach(b=>b.onclick=()=>{data[step].splice(+b.dataset.remove,1);renderStep()});
+ $("prevBtn").disabled=step===0;$("nextBtn").textContent=step===3?"Continuar a los cruces →":"Siguiente →";
+ $("inputError").textContent="";$("stepError").textContent="";
+}
+function esc(s){return s.replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
+function addAnswer(){
+ const v=$("answerInput").value.trim();$("inputError").textContent="";
+ if(!v){$("inputError").textContent="Escribí una respuesta antes de agregarla.";return}
+ if(v.length>40){$("inputError").textContent="La respuesta no puede superar los 40 caracteres.";return}
+ if(data[step].length>=8){$("inputError").textContent="Ya llegaste al máximo de 8 respuestas para este círculo.";return}
+ if(data[step].some(x=>x.toLocaleLowerCase("es-AR")===v.toLocaleLowerCase("es-AR"))){$("inputError").textContent="Esa respuesta ya está agregada en este círculo.";return}
+ data[step].push(v);$("answerInput").value="";renderStep();$("answerInput").focus();
+}
+$("addBtn").onclick=addAnswer;$("answerInput").addEventListener("keydown",e=>{if(e.key==="Enter"){e.preventDefault();addAnswer()}});
+$("prevBtn").onclick=()=>{if(step>0){step--;renderStep()}};
+$("nextBtn").onclick=()=>{if(data[step].length===0){$("stepError").textContent="Agregá al menos una respuesta en este círculo para continuar.";return}
+ if(step<3){step++;renderStep()}else{showCross()}};
+function showCross(){
+ const missing=data.findIndex(a=>!a.length);if(missing>=0){step=missing;renderStep();$("stepError").textContent="Necesitás al menos una respuesta en cada círculo.";return}
+ $("wizard").classList.add("hidden");$("crossPanel").classList.remove("hidden");
+ $("crossList").innerHTML=data.map((arr,i)=>arr.map((text,j)=>`<div class="cross-item"><div class="cross-title">${esc(text)} <span class="muted">· pertenece a «${dims[i].short}»</span></div><div class="checks">${dims.map((d,k)=>k===i?"":`<label><input type="checkbox" data-i="${i}" data-j="${j}" data-k="${k}"> ${d.short}</label>`).join("")}</div></div>`).join("")).join("");
+ $("crossError").textContent="";
+}
+$("backToWizard").onclick=()=>{$("crossPanel").classList.add("hidden");$("wizard").classList.remove("hidden");step=3;renderStep()};
+function getMasks(){
+ const masks=[];data.forEach((arr,i)=>arr.forEach((text,j)=>{
+ let mask=1<<i;
+ document.querySelectorAll(`input[data-i="${i}"][data-j="${j}"]:checked`).forEach(c=>mask|=1<<Number(c.dataset.k));
+ masks.push({text,mask,origin:i});
+ }));return masks;
+}
+const zoneNames={
+ 1:"Solo lo que amás",2:"Solo en lo que sos bueno/a",4:"Solo lo que el mundo necesita",8:"Solo por lo que te pueden pagar",
+ 3:"Pasión",5:"Misión",10:"Profesión",12:"Vocación",
+ 7:"Amás + bueno/a + mundo",11:"Amás + bueno/a + pago",13:"Amás + mundo + pago",14:"Bueno/a + mundo + pago",15:"Ikigai"
+};
+const reflections={
+ 1:"¿Cómo podrías conectar este interés con una habilidad o una necesidad concreta?",
+ 2:"¿Qué actividad te permitiría usar esta fortaleza de una manera que te entusiasme?",
+ 4:"¿Qué podrías aprender o desarrollar para contribuir a esta necesidad?",
+ 8:"¿Qué servicio o propuesta podrías ofrecer que también te importe personalmente?",
+ 3:"¿Cómo podrías poner en práctica esta pasión usando tus fortalezas?",
+ 5:"¿Qué necesidad concreta podrías atender con algo que amás?",
+ 10:"¿Cómo podrías hacer que tu trabajo pago se conecte más con lo que sabés hacer bien?",
+ 12:"¿Qué habilidades o intereses podrías sumar para que esta contribución sea sostenible?",
+ 7:"¿Qué modelo de trabajo o intercambio podría hacer viable esta combinación?",
+ 11:"¿A quién podrías ayudar y cómo podrías convertir esa combinación en una contribución concreta?",
+ 13:"¿Qué habilidad te falta fortalecer para sostener esta idea?",
+ 14:"¿Qué parte de esta oportunidad te entusiasma y cómo podrías acercarla a tus intereses?",
+ 15:"¿Qué experimento pequeño te permitiría poner a prueba esta convergencia?"
+};
+// Anchors are intentionally distributed across the overlapping four-circle map.
+const anchors={
+ 1:[115,170],2:[340,170],4:[420,475],8:[115,475],
+ 3:[250,245],5:[365,285],10:[135,370],12:[250,515],
+ 7:[285,190],11:[205,425],13:[390,420],14:[315,475],15:[250,335]
+};
+function svgEl(tag,attrs,text){const el=document.createElementNS("http://www.w3.org/2000/svg",tag);Object.entries(attrs||{}).forEach(([k,v])=>el.setAttribute(k,v));if(text!==undefined)el.textContent=text;return el}
+function drawDiagram(masks){
+ const svg=$("diagram");svg.innerHTML="";
+ const circles=[
+  {cx:290,cy:205,r:175,color:"#f5a18d",label:"LO QUE AMÁS",x:290,y:38},
+  {cx:205,cy:305,r:175,color:"#83b3f4",label:"EN LO QUE SOS BUENO/A",x:70,y:305},
+  {cx:375,cy:305,r:175,color:"#83d2bd",label:"LO QUE EL MUNDO NECESITA",x:520,y:305},
+  {cx:290,cy:405,r:175,color:"#f2d17b",label:"POR LO QUE TE PUEDEN PAGAR",x:290,y:625}
+ ];
+ circles.forEach(c=>svg.appendChild(svgEl("circle",{cx:c.cx,cy:c.cy,r:c.r,fill:c.color,stroke:c.color,class:"circle"})));
+ circles.forEach(c=>svg.appendChild(svgEl("text",{x:c.x,y:c.y,class:"circle-label"},c.label)));
+ const groups={};masks.forEach(m=>(groups[m.mask]??=[]).push(m.text));
+ Object.entries(anchors).forEach(([key,pos])=>{
+  const mask=+key,[x,y]=pos;const items=groups[mask]||[];
+  // Zone captions remain visible even when no answer was assigned there.
+  svg.appendChild(svgEl("text",{x,y:y-9,class:"zone-label"},zoneNames[mask]));
+  items.forEach((t,i)=>{
+   const yy=y+7+i*14,short=t.length>24?t.slice(0,22)+"…":t;
+   const width=Math.max(42,Math.min(142,short.length*5.5+14));
+   svg.appendChild(svgEl("rect",{x:x-width/2,y:yy-10,width,height:15,rx:7,fill:"#ffffff", "fill-opacity":".83",stroke:"#ffffff","stroke-opacity":".8"}));
+   svg.appendChild(svgEl("text",{x,y:yy+1,class:"svg-tag"},short));
+  });
+ });
+}
+function buildSummaries(masks){
+ $("summaries").innerHTML=Object.keys(zoneNames).map(k=>{
+  const items=masks.filter(m=>m.mask===+k).map(m=>m.text);
+  return `<article class="zone"><h3>${zoneNames[k]}</h3>${items.length?`<p>${items.map(esc).join(" · ")}</p>`:`<p class="muted">Todavía no hay respuestas en esta zona.</p><p class="reflection"><strong>Para reflexionar:</strong> ${reflections[k]}</p>`}</article>`;
+ }).join("");
+}
+function renderResult(){
+ const masks=getMasks();drawDiagram(masks);buildSummaries(masks);
+ $("crossPanel").classList.add("hidden");$("wizard").classList.add("hidden");$("result").classList.remove("hidden");
+ window.scrollTo({top:0,behavior:"smooth"});
+}
+$("makeResult").onclick=()=>{renderResult()};
+$("editBtn").onclick=()=>{$("result").classList.add("hidden");showCross();window.scrollTo({top:0,behavior:"smooth"})};
+function reset(blank){
+ data=blank?[[],[],[],[]]:example.map(a=>a.slice());step=0;
+ $("result").classList.add("hidden");$("crossPanel").classList.add("hidden");$("wizard").classList.remove("hidden");
+ ["next1","next2","next3"].forEach(id=>$(id).value="");
+ renderStep();window.scrollTo({top:0,behavior:"smooth"});
+}
+$("loadExample").onclick=()=>reset(false);$("blankBtn").onclick=()=>reset(true);
+function svgToPng(){
+ const source=$("diagram").cloneNode(true);source.setAttribute("xmlns","http://www.w3.org/2000/svg");
+ const xml=new XMLSerializer().serializeToString(source),url=URL.createObjectURL(new Blob([xml],{type:"image/svg+xml;charset=utf-8"}));
+ const img=new Image();img.onload=()=>{const canvas=document.createElement("canvas");canvas.width=1520;canvas.height=1300;const ctx=canvas.getContext("2d");ctx.fillStyle="#fff";ctx.fillRect(0,0,canvas.width,canvas.height);ctx.drawImage(img,0,0,canvas.width,canvas.height);URL.revokeObjectURL(url);canvas.toBlob(blob=>{const a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download="mi-diagrama-ikigai.png";a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000)},"image/png")};
+ img.onerror=()=>{URL.revokeObjectURL(url);alert("No se pudo generar el PNG. Probá nuevamente.")};img.src=url;
+}
+$("pngBtn").onclick=svgToPng;
+$("pdfBtn").onclick=()=>window.print();
+$("printBtn").onclick=()=>window.print();
+reset(false);
+</script>
+</body></html>
